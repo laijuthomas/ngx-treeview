@@ -9,7 +9,7 @@
     "build:demo": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "publish": "cd dist/angular-treeview npm publish --access=public"
+    "publish": "cd dist/angular-treeview && npm publish --access=public"
   },
   "private": true,
   "dependencies": {

@@ -1,7 +1,5 @@
-[![Build Status](https://travis-ci.org/leovo2708/ngx-treeview.svg)](https://travis-ci.org/leovo2708/ngx-treeview)
-<!-- [![codecov](https://codecov.io/gh/leovo2708/ngx-treeview/badge.svg)](https://codecov.io/gh/leovo2708/ngx-treeview) -->
-[![npm version](https://img.shields.io/npm/v/ngx-treeview.svg)](https://www.npmjs.com/package/ngx-treeview)
-[![npm](https://img.shields.io/npm/l/ngx-treeview.svg)]()
+[![npm version](https://img.shields.io/npm/v/@laijuthomas/ngx-treeview.svg)](https://www.npmjs.com/package/@laijuthomas/ngx-treeview)
+[![npm](https://img.shields.io/npm/l/@laijuthomas/ngx-treeview.svg)]()
 
 # ngx-treeview
 
@@ -9,13 +7,17 @@ An Angular treeview component with checkbox
 
 ## Dependencies
 
-- [Angular](https://angular.io)
+- [Angular](https://angular.io) 22+
 - [Lodash](https://lodash.com)
 - [Bootstrap 4](https://getbootstrap.com)
 
 This component is currently supporting Bootstrap 4. If you are using Bootstrap 4 alpha 6, please downgrade to the older version 1.0.10.
 
 You can customize CSS yourself to break down dependencies to Bootstrap.
+
+> **v2.0.0** requires Angular 22+ and drops `TreeviewModule` in favor of standalone components — see
+> [Installation](#installation) below. If you're on Angular 16, stay on `1.x`
+> (`npm install @laijuthomas/ngx-treeview@1`).
 
 ## Features
 
@@ -26,10 +28,6 @@ You can customize CSS yourself to break down dependencies to Bootstrap.
 - Template
 - Checkbox with tri-state
 
-## Demo
-
-[https://leovo2708.github.io/ngx-treeview/](https://leovo2708.github.io/ngx-treeview/)
-
 ## Installation
 
 After install the above dependencies, install `ngx-treeview` via:
@@ -38,19 +36,36 @@ After install the above dependencies, install `ngx-treeview` via:
 npm install @laijuthomas/ngx-treeview --save
 ```
 
-Once installed you need to import our main module in your application module:
+Once installed, call `provideTreeview()` in your app's providers (e.g. in `bootstrapApplication`):
 
-```js
-import { TreeviewModule } from '@laijuthomas/ngx-treeview';
+```ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideTreeview } from '@laijuthomas/ngx-treeview';
+import { AppComponent } from './app/app.component';
 
-@NgModule({
-  declarations: [AppComponent, ...],
-  imports: [TreeviewModule.forRoot(), ...],
-  bootstrap: [AppComponent]
-})
-export class AppModule {
-}
+bootstrapApplication(AppComponent, {
+  providers: [provideTreeview(), ...]
+});
 ```
+
+`ngx-treeview` and `ngx-dropdown-treeview` are standalone components — import them directly wherever
+you use them:
+
+```ts
+import { Component } from '@angular/core';
+import { TreeviewComponent, DropdownTreeviewComponent } from '@laijuthomas/ngx-treeview';
+
+@Component({
+  selector: 'app-example',
+  templateUrl: './example.component.html',
+  imports: [TreeviewComponent, DropdownTreeviewComponent]
+})
+export class ExampleComponent { }
+```
+
+If your app still uses NgModules, add `provideTreeview()` to your root `AppModule`'s `providers`
+array instead, and import `TreeviewComponent`/`DropdownTreeviewComponent` into any standalone
+component or NgModule's `imports` array the same way.
 
 ## Usage
 
@@ -176,7 +191,9 @@ Extract data from list of checked TreeviewItem and send it in parameter of event
 
 #### Templating:
 
-See example 4 & 5.
+See the `headerTemplate`/`itemTemplate` inputs on `ngx-treeview`/`ngx-dropdown-treeview`, and the
+worked example under `src/app/dropdown-treeview-select` in the
+[GitHub repo](https://github.com/laijuthomas/ngx-treeview).
 
 ## Contributing
 
