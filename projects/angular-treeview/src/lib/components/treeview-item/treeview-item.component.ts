@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, TemplateRef, ChangeDetectionStrategy, inject, input } from '@angular/core';
+import { Component, Input, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
 import { isNil } from 'lodash';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -18,7 +18,7 @@ export class TreeviewItemComponent {
   @Input() config: TreeviewConfig;
   readonly template = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
   @Input() item: TreeviewItem;
-  @Output() checkedChange = new EventEmitter<boolean>();
+  readonly checkedChange = output<boolean>();
 
   constructor() {
     this.config = this.defaultConfig;

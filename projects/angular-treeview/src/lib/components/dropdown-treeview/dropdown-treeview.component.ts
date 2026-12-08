@@ -1,4 +1,4 @@
-﻿import { Component, EventEmitter, Input, Output, ViewChild, TemplateRef, ChangeDetectionStrategy, inject, input } from '@angular/core';
+﻿import { Component, Input, ViewChild, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -26,8 +26,8 @@ export class DropdownTreeviewComponent {
   readonly itemTemplate = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
   readonly items = input<TreeviewItem[]>(undefined);
   @Input() config: TreeviewConfig;
-  @Output() selectedChange = new EventEmitter<any[]>(true);
-  @Output() filterChange = new EventEmitter<string>();
+  readonly selectedChange = output<any[]>();
+  readonly filterChange = output<string>();
   @ViewChild(TreeviewComponent, { static: false }) treeviewComponent: TreeviewComponent;
   buttonLabel: string;
 

@@ -1,4 +1,4 @@
-import { Directive, Input, Output, HostBinding, HostListener, EventEmitter } from '@angular/core';
+import { Directive, Input, HostBinding, HostListener, output } from '@angular/core';
 import { isNil } from 'lodash';
 
 @Directive({
@@ -8,7 +8,7 @@ import { isNil } from 'lodash';
 export class DropdownDirective {
   toggleElement: any;
   @Input('open') internalOpen = false;
-  @Output() openChange = new EventEmitter<boolean>();
+  readonly openChange = output<boolean>();
 
   @HostBinding('class.show') get isOpen(): boolean {
     return this.internalOpen;
