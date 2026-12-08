@@ -169,3 +169,4 @@ export class TreeviewConfig {
 - Upgrade to Angular 17.
 - Upgrade to Angular 18.
 - Migrate demo app to the `application` builder (esbuild/Vite). Build output for the demo app now lives under `dist/angular-ngx-treeviewview/browser`.
+- Upgrade to Angular 19.
