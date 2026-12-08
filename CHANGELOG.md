@@ -161,3 +161,9 @@ export class TreeviewConfig {
 ### Enhancement:
 
 - Fix error ExpressionChangedAfterItHasBeenCheckedError
+
+# Unreleased
+
+### Enhancement:
+
+- Upgrade to Angular 17.

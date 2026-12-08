@@ -44,7 +44,7 @@ export function queryFilterTextBox(debugElement: DebugElement): DebugElement {
 }
 
 export function queryCollapseExpandIcon(debugElement: DebugElement): DebugElement {
-  return debugElement.query(By.css('.treeview-header i'));
+  return debugElement.query(By.css('.treeview-header i svg'));
 }
 
 export function queryDivider(debugElement: DebugElement): DebugElement {
@@ -152,7 +152,7 @@ describe('TreeviewComponent', () => {
 
     it('should show icon on header with collapsed state', () => {
       const collapseExpandIcon = queryCollapseExpandIcon(fixture.debugElement);
-      expect(collapseExpandIcon.nativeElement).toHaveCssClass('fa-expand');
+      expect(collapseExpandIcon.nativeElement).toHaveCssClass('bi-arrows-angle-expand');
     });
   });
 
@@ -584,7 +584,7 @@ describe('TreeviewComponent', () => {
       });
 
       it('should have element class "fa-compress"', () => {
-        expect(collapseExpandIcon.nativeElement).toHaveCssClass('fa-compress');
+        expect(collapseExpandIcon.nativeElement).toHaveCssClass('bi-arrows-angle-contract');
       });
 
       it('should display "Item1" & "Item2"', () => {
@@ -600,7 +600,7 @@ describe('TreeviewComponent', () => {
         }));
 
         it('should have element class "fa-expand"', () => {
-          expect(collapseExpandIcon.nativeElement).toHaveCssClass('fa-expand');
+          expect(collapseExpandIcon.nativeElement).toHaveCssClass('bi-arrows-angle-expand');
         });
 
         it('should display "Item1" & "Item2"', () => {
