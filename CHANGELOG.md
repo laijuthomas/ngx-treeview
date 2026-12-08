@@ -177,3 +177,10 @@ export class TreeviewConfig {
 - Upgrade to Angular 20.
 - Upgrade to Angular 21. All templates migrated from `*ngIf`/`*ngFor`/`*ngSwitch` to the native `@if`/`@for`/`@switch` control-flow syntax (automatic, required migration at this version).
 - Upgrade to Angular 22. All components now explicitly carry `changeDetection: ChangeDetectionStrategy.Eager` (preserves pre-v22 default change-detection behavior). The library's test suite's karma builder moved to `@angular/build:karma`.
+
+# Unreleased
+
+### Enhancement:
+
+- Migrate both projects' unit tests from Karma/Jasmine to Vitest. The library's `ng-packagr` build target moved to `@angular/build:ng-packagr` (required for the Vitest `unit-test` builder to recognize it as a valid `buildTarget`). Custom Jasmine matchers (`toHaveText`, `toHaveTrimmedText`, `toHaveCssClass`, `toHaveCssStyle`) were ported to Vitest's `expect.extend()` API. Removed the now-unused `karma`/`jasmine-core`/`@types/jasmine` devDependencies and `karma.conf.js`.
+- As a side effect, the library's previously-flaky test suite (order-dependent failures from shared mutable fixtures across specs) now passes consistently under Vitest's isolated test execution.

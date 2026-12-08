@@ -118,18 +118,19 @@
             },
             "development": {
               "tsConfig": "projects/angular-treeview/tsconfig.lib.json"
+            },
+            "testing": {
+              "tsConfig": "projects/angular-treeview/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "projects/angular-treeview/tsconfig.spec.json",
-            "polyfills": [
-              "zone.js",
-              "zone.js/testing"
-            ]
+            "buildTarget": ":build:testing",
+            "runner": "vitest"
           }
         }
       }
