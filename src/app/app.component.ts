@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TreeviewI18n } from 'angular-treeview';
 import { I18n } from './i18n';
 import { DefaultTreeviewI18n } from './default-treeview-i18n';
@@ -10,6 +10,7 @@ import { DefaultTreeviewI18n } from './default-treeview-i18n';
     providers: [
         { provide: TreeviewI18n, useClass: DefaultTreeviewI18n }
     ],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AppComponent {
