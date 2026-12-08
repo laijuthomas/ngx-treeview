@@ -5,12 +5,20 @@ functional, maintainable, performant, and accessible code following Angular and 
 practices.
 
 **Current state vs. target state:** this repo (library `projects/angular-treeview` + demo app
-`src/app`) is currently on **Angular 16**, using NgModules (no standalone components), decorator-based
-`@Input`/`@Output`, and classic `*ngIf`/`*ngFor` structural directives. The rules below describe the
-**target state once the Angular 16 → 22 upgrade (see the `angular-upgrade` skill) is complete**. Do
-NOT flag existing v16 code as violating these rules — only apply them to new code written after the
-relevant Angular major has actually landed, and treat them as the checklist for what "done" looks like
-for the upgrade itself.
+`src/app`) completed the Angular 16 → 22 version upgrade (see the `angular-upgrade` skill) but
+**intentionally did not** do the separate architectural migration to standalone components/signals/
+`inject()`/native control flow as part of that work — that migration is a distinct, larger effort the
+user hasn't requested yet. The codebase is on **Angular 22** but still uses NgModules (no standalone
+components, `standalone: false` explicitly set everywhere), decorator-based `@Input`/`@Output`, and
+`ChangeDetectionStrategy.Eager` (the explicit, backward-compatible form of the old default). The one
+exception: all templates now use the native `@if`/`@for`/`@switch` control-flow syntax, because
+Angular 21's `ng update` made that migration mandatory and automatic (not an intentional adoption of
+this doc's template guidance — don't read it as a sign the rest of the migration has started).
+
+The rules below describe the **target state for the still-pending standalone/signals migration**. Do
+NOT flag current code as violating these rules — only apply them to new code written after that
+separate migration has actually happened, and treat them as the checklist for what "done" looks like
+when it does.
 
 ## Imports
 

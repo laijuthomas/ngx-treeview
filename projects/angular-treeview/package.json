@@ -1,6 +1,6 @@
 {
   "name": "@laijuthomas/ngx-treeview",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "An Angular treeview component with checkbox",
   "author": "Laiju Thomas <iamlaijuthomas@gmail.com>",
   "repository": "https://github.com/laijuthomas/ngx-treeview",
@@ -11,8 +11,8 @@
     "url": "https://github.com/laijuthomas/ngx-treeview/issues"
   },
   "peerDependencies": {
-    "@angular/common": "^21.0.0",
-    "@angular/core": "^21.0.0"
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0"
   },
   "dependencies": {
     "tslib": "^2.3.0"
@@ -24,6 +24,6 @@
     "bootstrap",
     "angular-treeview",
     "ngx-treeview",
-    "angular 16"
+    "angular 22"
   ]
 }

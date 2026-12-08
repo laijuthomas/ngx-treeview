@@ -162,7 +162,11 @@ export class TreeviewConfig {
 
 - Fix error ExpressionChangedAfterItHasBeenCheckedError
 
-# Unreleased
+# [2.0.0](https://www.npmjs.com/package/@laijuthomas/ngx-treeview)
+
+### BREAKING CHANGE:
+
+- Peer dependency on `@angular/core`/`@angular/common` raised from `^16.0.0` to `^22.0.0`. Consumers must be on Angular 22 or above to install this version.
 
 ### Enhancement:
 
@@ -172,3 +176,4 @@ export class TreeviewConfig {
 - Upgrade to Angular 19.
 - Upgrade to Angular 20.
 - Upgrade to Angular 21. All templates migrated from `*ngIf`/`*ngFor`/`*ngSwitch` to the native `@if`/`@for`/`@switch` control-flow syntax (automatic, required migration at this version).
+- Upgrade to Angular 22. All components now explicitly carry `changeDetection: ChangeDetectionStrategy.Eager` (preserves pre-v22 default change-detection behavior). The library's test suite's karma builder moved to `@angular/build:karma`.
