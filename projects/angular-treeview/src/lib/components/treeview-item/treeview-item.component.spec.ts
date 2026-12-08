@@ -61,7 +61,7 @@ describe('TreeviewItemComponent', () => {
     it('should initialize with default config', () => {
         const defaultConfig = new TreeviewConfig();
         const component = TestBed.createComponent(TreeviewItemComponent).componentInstance;
-        expect(component.config).toEqual(defaultConfig);
+        expect(component.config()).toEqual(defaultConfig);
     });
 
     describe('item', () => {

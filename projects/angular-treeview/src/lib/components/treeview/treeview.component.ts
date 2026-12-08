@@ -1,4 +1,4 @@
-import { Component, Input, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
+import { Component, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
 import { isNil, includes } from 'lodash';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem, TreeviewSelection } from '../../models/treeview-item';
@@ -59,8 +59,8 @@ export class TreeviewComponent implements OnChanges, OnInit {
 
   readonly headerTemplate = input<TemplateRef<TreeviewHeaderTemplateContext>>(undefined);
   readonly itemTemplate = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
-  @Input() items: TreeviewItem[];
-  @Input() config: TreeviewConfig;
+  readonly items = input<TreeviewItem[]>(undefined);
+  readonly config = input<TreeviewConfig>(this.defaultConfig);
   readonly selectedChange = output<any[]>();
   readonly filterChange = output<string>();
   headerTemplateContext: TreeviewHeaderTemplateContext;
@@ -70,7 +70,6 @@ export class TreeviewComponent implements OnChanges, OnInit {
   selection: TreeviewSelection;
 
   constructor() {
-    this.config = this.defaultConfig;
     this.allItem = new TreeviewItem({ text: 'All', value: undefined });
   }
 
@@ -79,7 +78,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
   }
 
   get maxHeight(): string {
-    return `${this.config.maxHeight}`;
+    return `${this.config().maxHeight}`;
   }
 
   ngOnInit(): void {
@@ -89,7 +88,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
 
   ngOnChanges(changes: SimpleChanges): void {
     const itemsSimpleChange = changes['items'];
-    if (!isNil(itemsSimpleChange) && !isNil(this.items)) {
+    if (!isNil(itemsSimpleChange) && !isNil(this.items())) {
       this.updateFilterItems();
       this.updateCollapsedOfAll();
       this.raiseSelectedChange();
@@ -138,7 +137,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
 
   private createHeaderTemplateContext(): void {
     this.headerTemplateContext = {
-      config: this.config,
+      config: this.config(),
       item: this.allItem,
       onCheckedChange: () => this.onAllCheckedChange(),
       onCollapseExpand: () => this.onAllCollapseExpand(),
@@ -149,8 +148,8 @@ export class TreeviewComponent implements OnChanges, OnInit {
   private generateSelection(): void {
     let checkedItems: TreeviewItem[] = [];
     let uncheckedItems: TreeviewItem[] = [];
-    if (!isNil(this.items)) {
-      const selection = TreeviewHelper.concatSelection(this.items, checkedItems, uncheckedItems);
+    if (!isNil(this.items())) {
+      const selection = TreeviewHelper.concatSelection(this.items(), checkedItems, uncheckedItems);
       checkedItems = selection['checked'];
       uncheckedItems = selection['unchecked'];
     }
@@ -165,7 +164,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
     if (this.filterText !== '') {
       const filterItems: TreeviewItem[] = [];
       const filterText = this.filterText.toLowerCase();
-      this.items.forEach(item => {
+      this.items().forEach(item => {
         const newItem = this.filterItem(item, filterText);
         if (!isNil(newItem)) {
           filterItems.push(newItem);
@@ -173,7 +172,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
       });
       this.filterItems = filterItems;
     } else {
-      this.filterItems = this.items;
+      this.filterItems = this.items();
     }
 
     this.updateCheckedOfAll();

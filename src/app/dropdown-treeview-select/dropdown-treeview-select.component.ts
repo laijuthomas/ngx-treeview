@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnChanges, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
+import { Component, ViewChild, OnChanges, ChangeDetectionStrategy, inject, input, output, linkedSignal } from '@angular/core';
 import { isNil } from 'lodash';
 import { TreeviewI18n, TreeviewItem, TreeviewConfig, DropdownTreeviewComponent, TreeviewHelper } from 'angular-treeview';
 import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
@@ -20,23 +20,23 @@ import { DropdownTreeviewComponent as DropdownTreeviewComponent_1 } from '../../
 export class DropdownTreeviewSelectComponent implements OnChanges {
   i18n = inject(TreeviewI18n);
 
-  @Input() config: TreeviewConfig;
+  readonly config = input<TreeviewConfig>(TreeviewConfig.create({
+    hasAllCheckBox: false,
+    hasCollapseExpand: false,
+    hasFilter: true,
+    maxHeight: 500
+  }));
   readonly items = input<TreeviewItem[]>(undefined);
-  @Input() value: any;
+  readonly value = input<any>(undefined);
   readonly valueChange = output<any>();
   @ViewChild(DropdownTreeviewComponent, { static: false }) dropdownTreeviewComponent: DropdownTreeviewComponent;
   filterText: string;
+  private readonly internalValue = linkedSignal<any>(() => this.value());
   private dropdownTreeviewSelectI18n: DropdownTreeviewSelectI18n;
 
   constructor() {
     const i18n = this.i18n;
 
-    this.config = TreeviewConfig.create({
-      hasAllCheckBox: false,
-      hasCollapseExpand: false,
-      hasFilter: true,
-      maxHeight: 500
-    });
     this.dropdownTreeviewSelectI18n = i18n as DropdownTreeviewSelectI18n;
   }
 
@@ -53,7 +53,7 @@ export class DropdownTreeviewSelectComponent implements OnChanges {
   private updateSelectedItem(): void {
     const items = this.items();
     if (!isNil(items)) {
-      const selectedItem = TreeviewHelper.findItemInList(items, this.value);
+      const selectedItem = TreeviewHelper.findItemInList(items, this.internalValue());
       this.selectItem(selectedItem);
     }
   }
@@ -66,8 +66,8 @@ export class DropdownTreeviewSelectComponent implements OnChanges {
       }
 
       if (item) {
-        if (this.value !== item.value) {
-          this.value = item.value;
+        if (this.internalValue() !== item.value) {
+          this.internalValue.set(item.value);
           this.valueChange.emit(item.value);
         }
       }

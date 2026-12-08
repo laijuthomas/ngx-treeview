@@ -192,5 +192,6 @@ export class TreeviewConfig {
 ### Enhancement:
 
 - Converted constructor-based dependency injection to `inject()` throughout the library and demo app.
-- Converted `@Output()` to `output()` (7/7) and `@Input()` to `input()` (10/18 — the remaining 8 have a constructor-assigned default or are read in `ngOnChanges`, and are intentionally left as decorators pending a separate signals-based state redesign; see `best-practices.md`).
+- Converted `@Output()` to `output()` (7/7) and `@Input()` to `input()` (18/18, completed in a follow-up pass — see below).
 - Converted `@HostBinding`/`@HostListener` to the `host` object in `DropdownDirective`.
+- Completed the `@Input()` → `input()` migration for the remaining 7 fields (`config` on `TreeviewComponent`/`TreeviewItemComponent`/`DropdownTreeviewComponent`/`DropdownTreeviewSelectComponent`, `items` and `item`, and `DropdownTreeviewSelectComponent.value`). `value` needed a `linkedSignal()`-derived internal writable signal to keep its `[(value)]` two-way binding working, since plain signal inputs are read-only from the component's own code.

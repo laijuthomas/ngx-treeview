@@ -4,19 +4,30 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 functional, maintainable, performant, and accessible code following Angular and TypeScript best
 practices.
 
-**Status (2026-12, `feature-standalone-signals-migration` branch, unmerged):** the Angular 16 → 22
-version upgrade is done, and the standalone/signals architectural migration is now **mostly done** too:
+**Status (2026-12, `feature-complete-signal-inputs` branch, unmerged):** the Angular 16 → 22 version
+upgrade is done, and the standalone/signals architectural migration is now **mostly done** too:
 
 - ✅ All components/directives/pipes are standalone (no NgModules remain anywhere in the workspace).
 - ✅ `inject()` replaces constructor injection everywhere.
 - ✅ `output()` replaces every `@Output()`.
-- ✅ `input()` replaces 10/18 `@Input()`s. The remaining 8 (`TreeviewComponent.config`/`items`,
-  `TreeviewItemComponent.config`/`item`, `DropdownTreeviewComponent.config`,
-  `DropdownTreeviewSelectComponent.config`/`value`) are **intentionally** still `@Input()` decorators —
-  each either has a constructor-assigned default or is read inside `ngOnChanges`, and converting them
-  properly means replacing `ngOnChanges` with an `effect()` watching the signal: a behavioral redesign
-  of the component's reactivity, not a routine syntax swap. Don't flag these 8 as incomplete without
-  that larger change also being in scope.
+- ✅ `input()` replaces every `@Input()` (18/18 — completed in two passes; the last 7 needed per-case
+  handling rather than the automated schematic's output):
+  - `config` fields (`TreeviewComponent`, `TreeviewItemComponent`, `DropdownTreeviewComponent`,
+    `DropdownTreeviewSelectComponent`) had a constructor-assigned default — converted to
+    `input(defaultValue)`, which supports this natively.
+  - `TreeviewComponent.items` is read inside `ngOnChanges` — confirmed signal inputs still trigger
+    `ngOnChanges` (the `SimpleChanges` entry still populates correctly), so this converted with no
+    lifecycle change, just updating every `this.items` read to `this.items()`.
+  - `TreeviewItemComponent.item` had no complications at all beyond updating read-sites.
+  - `DropdownTreeviewSelectComponent.value` is the one genuinely different case: the component both
+    reads it and **writes** to it internally (to drive `[(value)]` two-way binding via `valueChange`),
+    which a plain `input()` can't do (inputs are read-only from the component's own code). Solved with
+    `linkedSignal(() => this.value())` for an internal, independently-writable `internalValue` — not
+    `effect()`, which was tried first and found to be the wrong primitive: effects are scheduled
+    asynchronously (confirmed via Angular's own docs — "effects always execute asynchronously, during
+    change detection"), so `internalValue` was still `undefined` when `ngOnChanges`/`updateSelectedItem()`
+    read it synchronously right after the component was created, breaking the dropdown's initial
+    selected-value display. `linkedSignal`'s derivation runs synchronously, which is what this needed.
 - ✅ Native control flow (`@if`/`@for`/`@switch`) — done automatically at the Angular 21 upgrade hop,
   before this migration even started.
 - ✅ `@HostBinding`/`@HostListener` → `host` object — done for `dropdown.directive.ts`, the only file
@@ -25,9 +36,10 @@ version upgrade is done, and the standalone/signals architectural migration is n
   backward-compatible form of the pre-v22 default. Switching requires auditing every state-mutation
   path across `TreeviewComponent`/`TreeviewItemComponent` for OnPush compatibility, since they mutate
   plain object fields directly rather than going through an immutable-update pattern).
-- ⬜ **Not started:** `computed()`/signals for local component state (would mean rewriting
-  `TreeviewComponent`'s/`TreeviewItemComponent`'s internal state model, which currently relies on
-  plain fields mutated directly and `ngOnChanges`/`ngOnInit` lifecycle hooks).
+- ⬜ **Not started:** `computed()`/signals for local component state beyond the inputs themselves
+  (would mean rewriting `TreeviewComponent`'s/`TreeviewItemComponent`'s remaining internal state —
+  `filterItems`, `selection`, `allItem` — which currently relies on plain fields mutated directly and
+  `ngOnChanges`/`ngOnInit` lifecycle hooks).
 
 Both remaining items are substantial behavioral redesigns that deserve their own dedicated pass, not
 something to infer as "already covered" by this migration. Don't flag current `Eager`/plain-field code
@@ -76,8 +88,10 @@ as violating the rules below until that separate work actually happens.
 ### Components
 
 - Keep components small and focused on a single responsibility
-- Use `input()` and `output()` functions instead of decorators, once on a version where they're stable
-- Use `computed()` for derived state, once migrated to signals
+- Use `input()` and `output()` functions instead of decorators (done — all inputs and outputs are
+  signal-based)
+- Use `computed()` for derived state, once migrated to signals (local state beyond inputs is still
+  plain fields — see the status note above)
 - Prefer inline templates for small components
 - Prefer Reactive forms over template-driven ones for any new form in the demo app
 - Do NOT use `ngClass`, use `class` bindings instead, in new/migrated code

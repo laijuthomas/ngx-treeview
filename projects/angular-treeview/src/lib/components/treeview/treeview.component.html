@@ -103,7 +103,7 @@
     @case (true) {
       <div class="treeview-container" [style.max-height.px]="maxHeight">
         @for (item of filterItems; track item) {
-          <ngx-treeview-item [config]="config" [item]="item"
+          <ngx-treeview-item [config]="config()" [item]="item"
             [template]="itemTemplate() || defaultItemTemplate" (checkedChange)="onItemCheckedChange(item, $event)">
           </ngx-treeview-item>
         }

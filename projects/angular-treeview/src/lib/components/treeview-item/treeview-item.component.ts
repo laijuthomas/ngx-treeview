@@ -1,4 +1,4 @@
-import { Component, Input, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
+import { Component, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
 import { isNil } from 'lodash';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -15,31 +15,27 @@ import { NgTemplateOutlet } from '@angular/common';
 export class TreeviewItemComponent {
   private defaultConfig = inject(TreeviewConfig);
 
-  @Input() config: TreeviewConfig;
+  readonly config = input<TreeviewConfig>(this.defaultConfig);
   readonly template = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
-  @Input() item: TreeviewItem;
+  readonly item = input<TreeviewItem>(undefined);
   readonly checkedChange = output<boolean>();
 
-  constructor() {
-    this.config = this.defaultConfig;
-  }
-
   onCollapseExpand = () => {
-    this.item.collapsed = !this.item.collapsed;
+    this.item().collapsed = !this.item().collapsed;
   }
 
   onCheckedChange = () => {
-    const checked = this.item.checked;
-    if (!isNil(this.item.children) && !this.config.decoupleChildFromParent) {
-      this.item.children.forEach(child => child.setCheckedRecursive(checked));
+    const checked = this.item().checked;
+    if (!isNil(this.item().children) && !this.config().decoupleChildFromParent) {
+      this.item().children.forEach(child => child.setCheckedRecursive(checked));
     }
     this.checkedChange.emit(checked);
   }
 
   onChildCheckedChange(child: TreeviewItem, checked: boolean): void {
-    if (!this.config.decoupleChildFromParent) {
+    if (!this.config().decoupleChildFromParent) {
       let itemChecked: boolean = null;
-      for (const childItem of this.item.children) {
+      for (const childItem of this.item().children) {
         if (itemChecked === null) {
           itemChecked = childItem.checked;
         } else if (itemChecked !== childItem.checked) {
@@ -52,8 +48,8 @@ export class TreeviewItemComponent {
         itemChecked = false;
       }
 
-      if (this.item.checked !== itemChecked) {
-        this.item.checked = itemChecked;
+      if (this.item().checked !== itemChecked) {
+        this.item().checked = itemChecked;
       }
 
     }

@@ -88,7 +88,7 @@ describe('DropdownTreeviewComponent', () => {
     it('should initialize with default config', () => {
         const defaultConfig = new TreeviewConfig();
         const component = TestBed.createComponent(DropdownTreeviewComponent).componentInstance;
-        expect(component.config).toEqual(defaultConfig);
+        expect(component.config()).toEqual(defaultConfig);
     });
 
     it('should raise event selectedChange when initializing', () => {

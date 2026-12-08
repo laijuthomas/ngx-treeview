@@ -1,4 +1,4 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { TreeviewItem, TreeviewSelection } from '../models/treeview-item';
 import { TreeviewComponent } from '../components/treeview/treeview.component';
 import { TreeviewI18n, DefaultTreeviewI18n } from '../models/treeview-i18n';
@@ -19,6 +19,7 @@ const selectionWithNullCheckedItems: TreeviewSelection = {
 
 describe('DefaultTreeviewEventParser', () => {
   let parser: TreeviewEventParser;
+  let fixture: ComponentFixture<TreeviewComponent>;
   let fakeComponent: TreeviewComponent;
 
   beforeEach(() => {
@@ -30,23 +31,24 @@ describe('DefaultTreeviewEventParser', () => {
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
-    fakeComponent = TestBed.createComponent(TreeviewComponent).componentInstance;
+    fixture = TestBed.createComponent(TreeviewComponent);
+    fakeComponent = fixture.componentInstance;
   });
 
   it('should return empty list if checkedItems is null or undefined', () => {
-    fakeComponent.items = undefined;
+    fixture.componentRef.setInput('items', undefined);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     let result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
 
-    fakeComponent.items = undefined;
+    fixture.componentRef.setInput('items', undefined);
     fakeComponent.selection = selectionWithNullCheckedItems;
     result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
   });
 
   it('should return list of value of checked items', () => {
-    fakeComponent.items = undefined;
+    fixture.componentRef.setInput('items', undefined);
     fakeComponent.selection = {
       checkedItems: [
         new TreeviewItem({ text: 'Item1', value: 1 }),
@@ -62,6 +64,7 @@ describe('DefaultTreeviewEventParser', () => {
 
 describe('DownlineTreeviewEventParser', () => {
   let parser: TreeviewEventParser;
+  let fixture: ComponentFixture<TreeviewComponent>;
   let fakeComponent: TreeviewComponent;
 
   beforeEach(() => {
@@ -73,16 +76,17 @@ describe('DownlineTreeviewEventParser', () => {
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
-    fakeComponent = TestBed.createComponent(TreeviewComponent).componentInstance;
+    fixture = TestBed.createComponent(TreeviewComponent);
+    fakeComponent = fixture.componentInstance;
   });
 
   it('should return empty list if items is null or undefined', () => {
-    fakeComponent.items = undefined;
+    fixture.componentRef.setInput('items', undefined);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     let result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
 
-    fakeComponent.items = null;
+    fixture.componentRef.setInput('items', null);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
@@ -100,7 +104,7 @@ describe('DownlineTreeviewEventParser', () => {
     item1.children = [item1Child1, item1Child2];
     const item2 = new TreeviewItem({ text: 'Item2', value: 2 });
     const item3 = new TreeviewItem({ text: 'Item3', value: 3, checked: false });
-    fakeComponent.items = [item1, item2, item3];
+    fixture.componentRef.setInput('items', [item1, item2, item3]);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     const result = parser.getSelectedChange(fakeComponent);
     const expected = [
@@ -122,6 +126,7 @@ describe('DownlineTreeviewEventParser', () => {
 
 describe('OrderDownlineTreeviewEventParser', () => {
   let parser: TreeviewEventParser;
+  let fixture: ComponentFixture<TreeviewComponent>;
   let fakeComponent: TreeviewComponent;
 
   beforeEach(() => {
@@ -133,16 +138,17 @@ describe('OrderDownlineTreeviewEventParser', () => {
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
-    fakeComponent = TestBed.createComponent(TreeviewComponent).componentInstance;
+    fixture = TestBed.createComponent(TreeviewComponent);
+    fakeComponent = fixture.componentInstance;
   });
 
   it('should return empty list if items is null or undefined', () => {
-    fakeComponent.items = undefined;
+    fixture.componentRef.setInput('items', undefined);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     let result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
 
-    fakeComponent.items = null;
+    fixture.componentRef.setInput('items', null);
     fakeComponent.selection = selectionWithUndefinedCheckedItems;
     result = parser.getSelectedChange(fakeComponent);
     expect(result).toEqual([]);
@@ -162,7 +168,7 @@ describe('OrderDownlineTreeviewEventParser', () => {
     const item3 = new TreeviewItem({ text: 'Item3', value: 3 });
 
     beforeEach(() => {
-      fakeComponent.items = [item1, item2, item3];
+      fixture.componentRef.setInput('items', [item1, item2, item3]);
       fakeComponent.selection = selectionWithUndefinedCheckedItems;
     });
 

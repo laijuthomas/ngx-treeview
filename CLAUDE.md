@@ -15,21 +15,25 @@ Angular workspace publishing `@laijuthomas/ngx-treeview` (npm) — an Angular tr
 
 ## Angular upgrades
 
-This library reached Angular 22 as of 2026-12 (upgraded from 16; see the `feature-angular-22-upgrade` branch, unmerged). Use the `angular-upgrade` skill (`.claude/skills/angular-upgrade/SKILL.md`) for every future major-version bump — it encodes the one-major-at-a-time workflow via `ng update`, what to rebuild/retest in this specific repo, and known pitfalls (the `application` builder migration's library-project builder bug, the `lodash` CommonJS allowance in `angular.json`).
+This library reached Angular 22 as of 2026-12 (upgraded from 16; merged to `master`). Use the `angular-upgrade` skill (`.claude/skills/angular-upgrade/SKILL.md`) for every future major-version bump — it encodes the one-major-at-a-time workflow via `ng update`, what to rebuild/retest in this specific repo, and known pitfalls (the `application` builder migration's library-project builder bug, the `lodash` CommonJS allowance in `angular.json`).
 
 ## Testing
 
-Both projects' unit tests run on Vitest (migrated from Karma/Jasmine; see the `feature-migrate-vitest` branch, unmerged). Use the `angular-vitest-testing` skill (`.claude/skills/angular-vitest-testing/SKILL.md`) when writing or fixing specs — it covers the library-project Vitest wiring, a real Vitest 5 typing hazard around custom matchers, and jsdom quirks (`innerText`, `SVGElement.click()`) this repo's specs have hit.
+Both projects' unit tests run on Vitest (migrated from Karma/Jasmine; merged to `master`). Use the `angular-vitest-testing` skill (`.claude/skills/angular-vitest-testing/SKILL.md`) when writing or fixing specs — it covers the library-project Vitest wiring, a real Vitest 5 typing hazard around custom matchers, and jsdom quirks (`innerText`, `SVGElement.click()`) this repo's specs have hit.
 
 ## Architecture migration
 
 The standalone-components/`inject()`/`input()`/`output()` migration described in `best-practices.md`
-is mostly done (see the `feature-standalone-signals-migration` branch, unmerged, built on top of the
-Vitest migration). No NgModules remain anywhere in the workspace; the library's public API changed
-from `TreeviewModule.forRoot()` to `provideTreeview()` as part of this (a breaking change for
-consumers). `ChangeDetectionStrategy.OnPush` and `computed()`/signals-for-state are still unstarted —
-see `best-practices.md`'s status section for exactly what's done vs. pending before assuming either is
-covered.
+is mostly done (merged to `master`; the final `input()` completion pass is on
+`feature-complete-signal-inputs`, unmerged). No NgModules remain anywhere in the workspace; the
+library's public API changed from `TreeviewModule.forRoot()` to `provideTreeview()` as part of this (a
+breaking change for consumers). `ChangeDetectionStrategy.OnPush` and `computed()`/signals-for-local-state
+(beyond the inputs themselves) are still unstarted — see `best-practices.md`'s status section for
+exactly what's done vs. pending before assuming either is covered. Note: if you're using
+`linkedSignal()` to derive a writable signal from an input elsewhere in this codebase, don't reach for
+`effect()` instead — effects run asynchronously (scheduled for a later microtask), so code that reads
+the effect-set value synchronously right after component creation (e.g. in `ngOnChanges`) can see a
+stale/initial value. This bit `DropdownTreeviewSelectComponent`'s `value` input once already.
 
 ## Coding and commit conventions
 

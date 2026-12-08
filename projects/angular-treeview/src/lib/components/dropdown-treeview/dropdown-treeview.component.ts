@@ -1,4 +1,4 @@
-﻿import { Component, Input, ViewChild, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
+﻿import { Component, ViewChild, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -25,15 +25,11 @@ export class DropdownTreeviewComponent {
   readonly headerTemplate = input<TemplateRef<TreeviewHeaderTemplateContext>>(undefined);
   readonly itemTemplate = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
   readonly items = input<TreeviewItem[]>(undefined);
-  @Input() config: TreeviewConfig;
+  readonly config = input<TreeviewConfig>(this.defaultConfig);
   readonly selectedChange = output<any[]>();
   readonly filterChange = output<string>();
   @ViewChild(TreeviewComponent, { static: false }) treeviewComponent: TreeviewComponent;
   buttonLabel: string;
-
-  constructor() {
-    this.config = this.defaultConfig;
-  }
 
   onSelectedChange(values: any[]): void {
     this.buttonLabel = this.i18n.getText(this.treeviewComponent.selection);

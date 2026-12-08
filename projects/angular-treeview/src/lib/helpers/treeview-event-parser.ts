@@ -28,7 +28,7 @@ export interface DownlineTreeviewItem {
 @Injectable()
 export class DownlineTreeviewEventParser extends TreeviewEventParser {
   getSelectedChange(component: TreeviewComponent): any[] {
-    const items = component.items;
+    const items = component.items();
     if (!isNil(items)) {
       let result: DownlineTreeviewItem[] = [];
       items.forEach(item => {
