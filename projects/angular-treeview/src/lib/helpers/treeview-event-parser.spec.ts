@@ -1,7 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { TreeviewItem, TreeviewSelection } from '../models/treeview-item';
 import { TreeviewComponent } from '../components/treeview/treeview.component';
-import { TreeviewModule } from '../treeview.module';
+import { TreeviewI18n, DefaultTreeviewI18n } from '../models/treeview-i18n';
+import { TreeviewConfig } from '../models/treeview-config';
 import {
   TreeviewEventParser, DefaultTreeviewEventParser, DownlineTreeviewEventParser, OrderDownlineTreeviewEventParser
 } from './treeview-event-parser';
@@ -22,11 +23,10 @@ describe('DefaultTreeviewEventParser', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        TreeviewModule.forRoot()
-      ],
       providers: [
-        { provide: TreeviewEventParser, useClass: DefaultTreeviewEventParser }
+        { provide: TreeviewEventParser, useClass: DefaultTreeviewEventParser },
+        { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
+        TreeviewConfig
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
@@ -66,11 +66,10 @@ describe('DownlineTreeviewEventParser', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        TreeviewModule.forRoot()
-      ],
       providers: [
-        { provide: TreeviewEventParser, useClass: DownlineTreeviewEventParser }
+        { provide: TreeviewEventParser, useClass: DownlineTreeviewEventParser },
+        { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
+        TreeviewConfig
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
@@ -127,11 +126,10 @@ describe('OrderDownlineTreeviewEventParser', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        TreeviewModule.forRoot()
-      ],
       providers: [
-        { provide: TreeviewEventParser, useClass: OrderDownlineTreeviewEventParser }
+        { provide: TreeviewEventParser, useClass: OrderDownlineTreeviewEventParser },
+        { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
+        TreeviewConfig
       ]
     });
     parser = TestBed.inject(TreeviewEventParser);
