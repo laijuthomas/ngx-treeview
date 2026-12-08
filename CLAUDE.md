@@ -15,13 +15,19 @@ Angular workspace publishing `@laijuthomas/ngx-treeview` (npm) — an Angular tr
 
 ## Angular upgrades
 
-This library is on Angular 16 as of 2026-12, with a planned path to Angular 22. Use the `angular-upgrade` skill (`.claude/skills/angular-upgrade/SKILL.md`) for every major-version bump — it encodes the one-major-at-a-time workflow via `ng update`, what to rebuild/retest in this specific repo, and known pitfalls (legacy `browser`/`dev-server` builders pending migration to the `application` builder, the `lodash` CommonJS allowance in `angular.json`, NgModule-based demo app not being standalone).
+This library reached Angular 22 as of 2026-12 (upgraded from 16; see the `feature-angular-22-upgrade` branch, unmerged). Use the `angular-upgrade` skill (`.claude/skills/angular-upgrade/SKILL.md`) for every future major-version bump — it encodes the one-major-at-a-time workflow via `ng update`, what to rebuild/retest in this specific repo, and known pitfalls (the `application` builder migration's library-project builder bug, the `lodash` CommonJS allowance in `angular.json`).
+
+## Testing
+
+Both projects' unit tests run on Vitest (migrated from Karma/Jasmine; see the `feature-migrate-vitest` branch, unmerged). Use the `angular-vitest-testing` skill (`.claude/skills/angular-vitest-testing/SKILL.md`) when writing or fixing specs — it covers the library-project Vitest wiring, a real Vitest 5 typing hazard around custom matchers, and jsdom quirks (`innerText`, `SVGElement.click()`) this repo's specs have hit.
 
 ## Coding and commit conventions
 
 - `best-practices.md` — TypeScript/Angular/accessibility rules. Describes the **target state** for
-  this codebase post-upgrade (standalone components, signals, native control flow, etc.) — current
-  v16 NgModule-based code is not in violation just by predating these rules.
+  this codebase after the still-unstarted standalone-components/signals/`inject()` migration —
+  current NgModule-based code is not in violation just by predating that migration. (The control-flow
+  syntax, `@if`/`@for`/`@switch`, is already done — that part was a mandatory, automatic Angular 21
+  migration, not an intentional start of this broader effort.)
 - `git-conventions.md` — commit message format (Conventional Commits) and branch naming
   (`<type>-<description>`, e.g. `feature-angular-22-upgrade`). Applies to new work; existing history
   predates it and isn't retroactively flagged.

@@ -52,7 +52,11 @@ Follow `git-conventions.md` at the repo root for every commit message and branch
 - Do a final full regression pass per step 6 above before cutting a new npm release.
 - Bump the library's own `version` in `projects/angular-treeview/package.json` (semver — a major Angular peer dep bump is at minimum a minor, likely a major, release for consumers) before `npm run publish`.
 
-**Status as of the 16 → 22 run (completed in this repo):** reached Angular 22, library version bumped to `2.0.0`. Separate `feature-angular-<N>-upgrade` branches exist for each hop (17 through 22), unmerged — merge them in order, or squash-merge the final branch (`feature-angular-22-upgrade`, which has all prior hops in its history) into `master` once reviewed. The next time this skill runs, it should bump from 22 onward using the same one-major-at-a-time loop; `best-practices.md`'s standalone/signals migration is still a deliberately separate, unstarted effort — don't conflate the two.
+**Status as of the 16 → 22 run (completed in this repo):** reached Angular 22, library version bumped to `2.0.0`. Separate `feature-angular-<N>-upgrade` branches exist for each hop (17 through 22), unmerged — merge them in order, or squash-merge the final branch (`feature-angular-22-upgrade`, which has all prior hops in its history) into `master` once reviewed. The next time this skill runs, it should bump from 22 onward using the same one-major-at-a-time loop.
+
+Two follow-on efforts were started after reaching v22, on separate branches, and are tracked by their own skills — don't fold their guidance into this one:
+- Test runner migrated from Karma/Jasmine to Vitest (`feature-migrate-vitest` branch) — see the `angular-vitest-testing` skill for the test-infrastructure specifics (custom matcher typing hazards, jsdom quirks, library-project wiring).
+- The standalone-components/signals/`inject()` migration `best-practices.md` describes is still a deliberately separate, unstarted effort as of the Vitest migration — don't conflate the two.
 
 ## Common pitfalls specific to this repo
 
