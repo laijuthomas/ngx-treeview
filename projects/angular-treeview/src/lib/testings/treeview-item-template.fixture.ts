@@ -7,7 +7,7 @@ export const fakeItemTemplate = `
       class="fa" [class.fa-caret-right]="item.collapsed" [class.fa-caret-down]="!item.collapsed"></i>
     <label class="form-check-label">
       <input type="checkbox" class="form-check-input"
-        [(ngModel)]="item.checked" (ngModelChange)="onCheckedChange()" [disabled]="item.disabled" />
+        [(ngModel)]="item.checked" [ngModelOptions]="{standalone: true}" (ngModelChange)="onCheckedChange()" [disabled]="item.disabled" />
       {{item.text}}
     </label>
   </div>

@@ -2,6 +2,8 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TreeviewI18n } from 'angular-treeview';
 import { I18n } from './i18n';
 import { DefaultTreeviewI18n } from './default-treeview-i18n';
+import { FormsModule } from '@angular/forms';
+import { RouterLinkActive, RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
     selector: 'app-root',
@@ -11,7 +13,7 @@ import { DefaultTreeviewI18n } from './default-treeview-i18n';
         { provide: TreeviewI18n, useClass: DefaultTreeviewI18n }
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, RouterLinkActive, RouterLink, RouterOutlet]
 })
 export class AppComponent {
   constructor(
