@@ -21,13 +21,21 @@ This library reached Angular 22 as of 2026-12 (upgraded from 16; see the `featur
 
 Both projects' unit tests run on Vitest (migrated from Karma/Jasmine; see the `feature-migrate-vitest` branch, unmerged). Use the `angular-vitest-testing` skill (`.claude/skills/angular-vitest-testing/SKILL.md`) when writing or fixing specs — it covers the library-project Vitest wiring, a real Vitest 5 typing hazard around custom matchers, and jsdom quirks (`innerText`, `SVGElement.click()`) this repo's specs have hit.
 
+## Architecture migration
+
+The standalone-components/`inject()`/`input()`/`output()` migration described in `best-practices.md`
+is mostly done (see the `feature-standalone-signals-migration` branch, unmerged, built on top of the
+Vitest migration). No NgModules remain anywhere in the workspace; the library's public API changed
+from `TreeviewModule.forRoot()` to `provideTreeview()` as part of this (a breaking change for
+consumers). `ChangeDetectionStrategy.OnPush` and `computed()`/signals-for-state are still unstarted —
+see `best-practices.md`'s status section for exactly what's done vs. pending before assuming either is
+covered.
+
 ## Coding and commit conventions
 
-- `best-practices.md` — TypeScript/Angular/accessibility rules. Describes the **target state** for
-  this codebase after the still-unstarted standalone-components/signals/`inject()` migration —
-  current NgModule-based code is not in violation just by predating that migration. (The control-flow
-  syntax, `@if`/`@for`/`@switch`, is already done — that part was a mandatory, automatic Angular 21
-  migration, not an intentional start of this broader effort.)
+- `best-practices.md` — TypeScript/Angular/accessibility rules, with a status section at the top
+  tracking what's done vs. pending in the architecture migration above. Read that section before
+  treating anything in the rest of the file as a live violation to fix.
 - `git-conventions.md` — commit message format (Conventional Commits) and branch naming
   (`<type>-<description>`, e.g. `feature-angular-22-upgrade`). Applies to new work; existing history
   predates it and isn't retroactively flagged.

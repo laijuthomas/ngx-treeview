@@ -1,25 +1,28 @@
-import { Directive, Input, HostBinding, HostListener, output } from '@angular/core';
+import { Directive, Input, output } from '@angular/core';
 import { isNil } from 'lodash';
 
 @Directive({
     selector: '[ngxDropdown]',
-    exportAs: 'ngxDropdown'
+    exportAs: 'ngxDropdown',
+    host: {
+      '[class.show]': 'isOpen',
+      '(keyup.esc)': 'onKeyupEsc()',
+      '(document:click)': 'onDocumentClick($event)'
+    }
 })
 export class DropdownDirective {
   toggleElement: any;
   @Input('open') internalOpen = false;
   readonly openChange = output<boolean>();
 
-  @HostBinding('class.show') get isOpen(): boolean {
+  get isOpen(): boolean {
     return this.internalOpen;
   }
 
-  @HostListener('keyup.esc')
   onKeyupEsc(): void {
     this.close();
   }
 
-  @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     if (event.button !== 2 && !this.isEventFromToggle(event)) {
       this.close();

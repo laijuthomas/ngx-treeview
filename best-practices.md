@@ -4,21 +4,34 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 functional, maintainable, performant, and accessible code following Angular and TypeScript best
 practices.
 
-**Current state vs. target state:** this repo (library `projects/angular-treeview` + demo app
-`src/app`) completed the Angular 16 → 22 version upgrade (see the `angular-upgrade` skill) but
-**intentionally did not** do the separate architectural migration to standalone components/signals/
-`inject()`/native control flow as part of that work — that migration is a distinct, larger effort the
-user hasn't requested yet. The codebase is on **Angular 22** but still uses NgModules (no standalone
-components, `standalone: false` explicitly set everywhere), decorator-based `@Input`/`@Output`, and
-`ChangeDetectionStrategy.Eager` (the explicit, backward-compatible form of the old default). The one
-exception: all templates now use the native `@if`/`@for`/`@switch` control-flow syntax, because
-Angular 21's `ng update` made that migration mandatory and automatic (not an intentional adoption of
-this doc's template guidance — don't read it as a sign the rest of the migration has started).
+**Status (2026-12, `feature-standalone-signals-migration` branch, unmerged):** the Angular 16 → 22
+version upgrade is done, and the standalone/signals architectural migration is now **mostly done** too:
 
-The rules below describe the **target state for the still-pending standalone/signals migration**. Do
-NOT flag current code as violating these rules — only apply them to new code written after that
-separate migration has actually happened, and treat them as the checklist for what "done" looks like
-when it does.
+- ✅ All components/directives/pipes are standalone (no NgModules remain anywhere in the workspace).
+- ✅ `inject()` replaces constructor injection everywhere.
+- ✅ `output()` replaces every `@Output()`.
+- ✅ `input()` replaces 10/18 `@Input()`s. The remaining 8 (`TreeviewComponent.config`/`items`,
+  `TreeviewItemComponent.config`/`item`, `DropdownTreeviewComponent.config`,
+  `DropdownTreeviewSelectComponent.config`/`value`) are **intentionally** still `@Input()` decorators —
+  each either has a constructor-assigned default or is read inside `ngOnChanges`, and converting them
+  properly means replacing `ngOnChanges` with an `effect()` watching the signal: a behavioral redesign
+  of the component's reactivity, not a routine syntax swap. Don't flag these 8 as incomplete without
+  that larger change also being in scope.
+- ✅ Native control flow (`@if`/`@for`/`@switch`) — done automatically at the Angular 21 upgrade hop,
+  before this migration even started.
+- ✅ `@HostBinding`/`@HostListener` → `host` object — done for `dropdown.directive.ts`, the only file
+  that used them.
+- ⬜ **Not started:** `ChangeDetectionStrategy.OnPush` (still `Eager` everywhere — the explicit,
+  backward-compatible form of the pre-v22 default. Switching requires auditing every state-mutation
+  path across `TreeviewComponent`/`TreeviewItemComponent` for OnPush compatibility, since they mutate
+  plain object fields directly rather than going through an immutable-update pattern).
+- ⬜ **Not started:** `computed()`/signals for local component state (would mean rewriting
+  `TreeviewComponent`'s/`TreeviewItemComponent`'s internal state model, which currently relies on
+  plain fields mutated directly and `ngOnChanges`/`ngOnInit` lifecycle hooks).
+
+Both remaining items are substantial behavioral redesigns that deserve their own dedicated pass, not
+something to infer as "already covered" by this migration. Don't flag current `Eager`/plain-field code
+as violating the rules below until that separate work actually happens.
 
 ## Imports
 
@@ -91,5 +104,11 @@ when it does.
 ## Services
 
 - Design services around a single responsibility
-- Use the `providedIn: 'root'` option for singleton services
-- Use the `inject()` function instead of constructor injection, once migrated
+- **Do NOT** use `providedIn: 'root'` for `TreeviewConfig`, `TreeviewI18n`, or `TreeviewEventParser` —
+  these are deliberately provided per-injector-tree via `provideTreeview()` (and are routinely
+  overridden per-component in the demo app, e.g. `CityTreeviewI18n`/`DropdownTreeviewSelectI18n`).
+  Forcing `providedIn: 'root'` would make them true app-wide singletons and break that override
+  pattern. Only apply `providedIn: 'root'` to a genuinely new, truly global service if one is ever
+  introduced — don't flag the existing `@Injectable()` (no `providedIn`) on these three as a violation.
+- Use the `inject()` function instead of constructor injection (done — see the
+  `feature-standalone-signals-migration` branch)

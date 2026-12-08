@@ -184,3 +184,13 @@ export class TreeviewConfig {
 
 - Migrate both projects' unit tests from Karma/Jasmine to Vitest. The library's `ng-packagr` build target moved to `@angular/build:ng-packagr` (required for the Vitest `unit-test` builder to recognize it as a valid `buildTarget`). Custom Jasmine matchers (`toHaveText`, `toHaveTrimmedText`, `toHaveCssClass`, `toHaveCssStyle`) were ported to Vitest's `expect.extend()` API. Removed the now-unused `karma`/`jasmine-core`/`@types/jasmine` devDependencies and `karma.conf.js`.
 - As a side effect, the library's previously-flaky test suite (order-dependent failures from shared mutable fixtures across specs) now passes consistently under Vitest's isolated test execution.
+
+### BREAKING CHANGE:
+
+- All components, directives, and pipes are now standalone — every NgModule in the workspace (`TreeviewModule`, `AppModule`, `DropdownTreeviewSelectModule`, `AppRoutingModule`) has been removed. `TreeviewModule.forRoot()` is replaced by `provideTreeview()`, called in your app's `providers` array (e.g. inside `bootstrapApplication`) instead of an NgModule's `imports`.
+
+### Enhancement:
+
+- Converted constructor-based dependency injection to `inject()` throughout the library and demo app.
+- Converted `@Output()` to `output()` (7/7) and `@Input()` to `input()` (10/18 — the remaining 8 have a constructor-assigned default or are read in `ngOnChanges`, and are intentionally left as decorators pending a separate signals-based state redesign; see `best-practices.md`).
+- Converted `@HostBinding`/`@HostListener` to the `host` object in `DropdownDirective`.
