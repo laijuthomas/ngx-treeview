@@ -1,7 +1,8 @@
 import type { Mock } from "vitest";
 import { Component, DebugElement, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { BrowserModule, By } from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TreeviewComponent } from './treeview.component';
 import { TreeviewItemComponent } from '../treeview-item/treeview-item.component';
@@ -27,7 +28,8 @@ const fakeData: FakeData = {
     selector: 'ngx-test',
     template: '',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule,
+        CommonModule]
 })
 class TestComponent {
     config = fakeData.config;
@@ -35,7 +37,8 @@ class TestComponent {
     selectedChange = fakeData.selectedChange;
 }
 
-const createTestComponent = (html: string) => createGenericTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
+const createTestComponent = (html: string) =>
+    createGenericTestComponent(html, TestComponent, [TreeviewComponent]) as ComponentFixture<TestComponent>;
 
 export function queryCheckboxAll(debugElement: DebugElement): DebugElement {
     return debugElement.query(By.css('.treeview-header input[type=checkbox]'));
@@ -74,21 +77,19 @@ describe('TreeviewComponent', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                FormsModule,
-                BrowserModule
-            ],
-            declarations: [
-                TestComponent,
-                TreeviewComponent,
-                TreeviewItemComponent
-            ],
-            providers: [
-                TreeviewConfig,
-                { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
-                { provide: TreeviewEventParser, useClass: DefaultTreeviewEventParser }
-            ]
-        });
+    imports: [
+        FormsModule,
+        CommonModule,
+        TestComponent,
+        TreeviewComponent,
+        TreeviewItemComponent
+    ],
+    providers: [
+        TreeviewConfig,
+        { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
+        { provide: TreeviewEventParser, useClass: DefaultTreeviewEventParser }
+    ]
+});
         selectedChangeSpy = vi.spyOn(fakeData, 'selectedChange').mockReturnValue(undefined);
     });
 

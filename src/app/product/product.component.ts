@@ -5,6 +5,8 @@ import {
   TreeviewEventParser, OrderDownlineTreeviewEventParser, DownlineTreeviewItem
 } from 'angular-treeview';
 import { ProductService } from './product.service';
+import { FormsModule } from '@angular/forms';
+import { TreeviewComponent as TreeviewComponent_1 } from '../../../projects/angular-treeview/src/lib/components/treeview/treeview.component';
 
 @Injectable()
 export class ProductTreeviewConfig extends TreeviewConfig {
@@ -24,7 +26,7 @@ export class ProductTreeviewConfig extends TreeviewConfig {
         { provide: TreeviewConfig, useClass: ProductTreeviewConfig }
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, TreeviewComponent_1]
 })
 export class ProductComponent implements OnInit {
   @ViewChild(TreeviewComponent, { static: false }) treeviewComponent: TreeviewComponent;

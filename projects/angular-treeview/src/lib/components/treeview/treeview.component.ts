@@ -7,6 +7,9 @@ import { TreeviewHeaderTemplateContext } from '../../models/treeview-header-temp
 import { TreeviewItemTemplateContext } from '../../models/treeview-item-template-context';
 import { TreeviewHelper } from '../../helpers/treeview-helper';
 import { TreeviewEventParser } from '../../helpers/treeview-event-parser';
+import { FormsModule } from '@angular/forms';
+import { NgTemplateOutlet } from '@angular/common';
+import { TreeviewItemComponent } from '../treeview-item/treeview-item.component';
 
 class FilterTreeviewItem extends TreeviewItem {
   private readonly refItem: TreeviewItem;
@@ -47,7 +50,7 @@ class FilterTreeviewItem extends TreeviewItem {
     templateUrl: './treeview.component.html',
     styleUrls: ['./treeview.component.scss'],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, NgTemplateOutlet, TreeviewItemComponent]
 })
 export class TreeviewComponent implements OnChanges, OnInit {
   @Input() headerTemplate: TemplateRef<TreeviewHeaderTemplateContext>;

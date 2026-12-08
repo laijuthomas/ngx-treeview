@@ -13,23 +13,22 @@ import { TreeviewConfig } from './models/treeview-config';
 import { TreeviewEventParser, DefaultTreeviewEventParser } from './helpers/treeview-event-parser';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule
-  ],
-  declarations: [
-    TreeviewComponent,
-    TreeviewItemComponent,
-    TreeviewPipe,
-    DropdownDirective,
-    DropdownMenuDirective,
-    DropdownToggleDirective,
-    DropdownTreeviewComponent
-  ], exports: [
-    TreeviewComponent,
-    TreeviewPipe,
-    DropdownTreeviewComponent
-  ]
+    imports: [
+        FormsModule,
+        CommonModule,
+        TreeviewComponent,
+        TreeviewItemComponent,
+        TreeviewPipe,
+        DropdownDirective,
+        DropdownMenuDirective,
+        DropdownToggleDirective,
+        DropdownTreeviewComponent
+    ],
+    exports: [
+        TreeviewComponent,
+        TreeviewPipe,
+        DropdownTreeviewComponent
+    ]
 })
 export class TreeviewModule {
   static forRoot(): ModuleWithProviders<TreeviewModule> {

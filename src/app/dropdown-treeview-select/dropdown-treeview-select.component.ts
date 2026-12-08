@@ -2,6 +2,8 @@ import { Component, Input, Output, EventEmitter, ViewChild, OnChanges, ChangeDet
 import { isNil } from 'lodash';
 import { TreeviewI18n, TreeviewItem, TreeviewConfig, DropdownTreeviewComponent, TreeviewHelper } from 'angular-treeview';
 import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
+import { FormsModule } from '@angular/forms';
+import { DropdownTreeviewComponent as DropdownTreeviewComponent_1 } from '../../../projects/angular-treeview/src/lib/components/dropdown-treeview/dropdown-treeview.component';
 
 @Component({
     selector: 'ngx-dropdown-treeview-select',
@@ -13,7 +15,7 @@ import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
         { provide: TreeviewI18n, useClass: DropdownTreeviewSelectI18n }
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, DropdownTreeviewComponent_1]
 })
 export class DropdownTreeviewSelectComponent implements OnChanges {
   @Input() config: TreeviewConfig;

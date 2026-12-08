@@ -1,6 +1,8 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TreeviewConfig, TreeviewItem } from 'angular-treeview';
 import { RoomService } from './room.service';
+import { FormsModule } from '@angular/forms';
+import { DropdownTreeviewComponent } from '../../../projects/angular-treeview/src/lib/components/dropdown-treeview/dropdown-treeview.component';
 
 @Component({
     selector: 'ngx-room',
@@ -9,7 +11,7 @@ import { RoomService } from './room.service';
         RoomService
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, DropdownTreeviewComponent]
 })
 export class RoomComponent implements OnInit {
   rooms: TreeviewItem[];

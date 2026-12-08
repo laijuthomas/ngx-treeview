@@ -6,17 +6,15 @@ import { DropdownTreeviewSelectComponent } from './dropdown-treeview-select.comp
 import { DropdownTreeviewSelectDemoComponent } from './dropdown-treeview-select-demo.component';
 
 @NgModule({
-  imports: [
-    FormsModule,
-    CommonModule,
-    TreeviewModule.forRoot()
-  ],
-  declarations: [
-    DropdownTreeviewSelectComponent,
-    DropdownTreeviewSelectDemoComponent
-  ],
-  exports: [
-    DropdownTreeviewSelectDemoComponent
-  ]
+    imports: [
+        FormsModule,
+        CommonModule,
+        TreeviewModule.forRoot(),
+        DropdownTreeviewSelectComponent,
+        DropdownTreeviewSelectDemoComponent
+    ],
+    exports: [
+        DropdownTreeviewSelectDemoComponent
+    ]
 })
 export class DropdownTreeviewSelectModule { }

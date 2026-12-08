@@ -3,8 +3,7 @@ import { isNil } from 'lodash';
 
 @Directive({
     selector: '[ngxDropdown]',
-    exportAs: 'ngxDropdown',
-    standalone: false
+    exportAs: 'ngxDropdown'
 })
 export class DropdownDirective {
   toggleElement: any;

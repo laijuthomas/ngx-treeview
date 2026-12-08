@@ -1,9 +1,6 @@
 import { Directive, Input, OnChanges, ElementRef, Renderer2 } from '@angular/core';
 
-@Directive({
-    selector: '[ngxDisabledOnSelector]',
-    standalone: false
-})
+@Directive({ selector: '[ngxDisabledOnSelector]' })
 export class DisabledOnSelectorDirective implements OnChanges {
   @Input() ngxDisabledOnSelector: string;
   @Input() disabled: boolean;

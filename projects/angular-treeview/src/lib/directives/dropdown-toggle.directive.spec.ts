@@ -1,6 +1,7 @@
 import { Component, DebugElement, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { BrowserModule, By } from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DropdownToggleDirective } from './dropdown-toggle.directive';
 import { DropdownDirective } from './dropdown.directive';
@@ -10,12 +11,13 @@ import { createGenericTestComponent } from '../../testing';
     selector: 'ngx-test',
     template: '',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule,
+        CommonModule]
 })
 class TestComponent { }
 
 const createTestComponent = (html: string) =>
-  createGenericTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
+  createGenericTestComponent(html, TestComponent, [DropdownDirective, DropdownToggleDirective]) as ComponentFixture<TestComponent>;
 
 describe('DropdownToggleDirective', () => {
   let fixture: ComponentFixture<TestComponent>;
@@ -23,16 +25,14 @@ describe('DropdownToggleDirective', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
+    imports: [
         FormsModule,
-        BrowserModule
-      ],
-      declarations: [
+        CommonModule,
         TestComponent,
         DropdownDirective,
         DropdownToggleDirective
-      ]
-    });
+    ]
+});
   });
 
   beforeEach(() => {

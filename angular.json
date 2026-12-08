@@ -130,7 +130,8 @@
           "options": {
             "tsConfig": "projects/angular-treeview/tsconfig.spec.json",
             "buildTarget": ":build:testing",
-            "runner": "vitest"
+            "runner": "vitest",
+            "polyfills": ["zone.js", "zone.js/testing"]
           }
         }
       }

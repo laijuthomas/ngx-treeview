@@ -2,6 +2,10 @@ import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/
 import { TreeviewI18n, DropdownTreeviewComponent } from 'angular-treeview';
 import { City, CityService } from './city.service';
 import { CityTreeviewI18n } from './city-treeview-i18n';
+import { FormsModule } from '@angular/forms';
+import { DropdownTreeviewComponent as DropdownTreeviewComponent_1 } from '../../../projects/angular-treeview/src/lib/components/dropdown-treeview/dropdown-treeview.component';
+import { JsonPipe } from '@angular/common';
+import { TreeviewPipe } from '../../../projects/angular-treeview/src/lib/pipes/treeview.pipe';
 
 @Component({
     selector: 'ngx-city',
@@ -11,7 +15,7 @@ import { CityTreeviewI18n } from './city-treeview-i18n';
         { provide: TreeviewI18n, useClass: CityTreeviewI18n }
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, DropdownTreeviewComponent_1, JsonPipe, TreeviewPipe]
 })
 export class CityComponent implements OnInit {
   @ViewChild(DropdownTreeviewComponent, { static: false }) dropdownTreeviewComponent: DropdownTreeviewComponent;

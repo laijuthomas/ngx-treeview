@@ -14,20 +14,16 @@ import { DropdownTreeviewSelectModule } from './dropdown-treeview-select';
 import { I18n } from './i18n';
 import { DisabledOnSelectorDirective } from './disabled-on-selector.directive';
 
-@NgModule({ declarations: [
-        NotFoundComponent,
+@NgModule({ declarations: [AppComponent], bootstrap: [AppComponent], imports: [BrowserModule,
+        FormsModule,
+        TreeviewModule.forRoot(),
+        DropdownTreeviewSelectModule,
+        AppRoutingModule, NotFoundComponent,
         BookComponent,
         CityComponent,
         RoomComponent,
         ProductComponent,
-        AppComponent,
-        DisabledOnSelectorDirective
-    ],
-    bootstrap: [AppComponent], imports: [BrowserModule,
-        FormsModule,
-        TreeviewModule.forRoot(),
-        DropdownTreeviewSelectModule,
-        AppRoutingModule], providers: [
+        DisabledOnSelectorDirective], providers: [
         I18n,
         provideHttpClient(withXhr(), withInterceptorsFromDi())
     ] })

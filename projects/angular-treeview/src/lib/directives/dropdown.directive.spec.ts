@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { BrowserModule, By } from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { createGenericTestComponent } from '../../testing';
 import { DropdownDirective } from './dropdown.directive';
@@ -20,29 +21,29 @@ const fakeData: FakeData = {
     selector: 'ngx-test',
     template: '',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule,
+        CommonModule]
 })
 class TestComponent {
     open = fakeData.open;
     openChange = (open) => fakeData.openChange(open);
 }
 
-const createTestComponent = (html: string) => createGenericTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
+const createTestComponent = (html: string) =>
+    createGenericTestComponent(html, TestComponent, [DropdownDirective, DropdownToggleDirective]) as ComponentFixture<TestComponent>;
 
 describe('DropdownToggleDirective', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                FormsModule,
-                BrowserModule
-            ],
-            declarations: [
-                TestComponent,
-                DropdownToggleDirective,
-                DropdownDirective
-            ]
-        });
+    imports: [
+        FormsModule,
+        CommonModule,
+        TestComponent,
+        DropdownToggleDirective,
+        DropdownDirective
+    ]
+});
     });
 
     it('should not have class "show" by default', () => {

@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TreeviewItem, TreeviewConfig } from 'angular-treeview';
 import { BookService } from '../book/book.service';
+import { DropdownTreeviewSelectComponent } from './dropdown-treeview-select.component';
 
 @Component({
     selector: 'ngx-dropdown-treeview-select-demo',
@@ -9,7 +10,7 @@ import { BookService } from '../book/book.service';
         BookService
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [DropdownTreeviewSelectComponent]
 })
 export class DropdownTreeviewSelectDemoComponent implements OnInit {
   value = 11;

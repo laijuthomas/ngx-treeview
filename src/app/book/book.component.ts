@@ -1,6 +1,10 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TreeviewItem, TreeviewConfig } from 'angular-treeview';
 import { BookService } from './book.service';
+import { FormsModule } from '@angular/forms';
+import { TreeviewComponent } from '../../../projects/angular-treeview/src/lib/components/treeview/treeview.component';
+import { DropdownTreeviewComponent } from '../../../projects/angular-treeview/src/lib/components/dropdown-treeview/dropdown-treeview.component';
+import { DisabledOnSelectorDirective } from '../disabled-on-selector.directive';
 
 @Component({
     selector: 'ngx-book',
@@ -9,7 +13,7 @@ import { BookService } from './book.service';
         BookService
     ],
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule, TreeviewComponent, DropdownTreeviewComponent, DisabledOnSelectorDirective]
 })
 export class BookComponent implements OnInit {
   dropdownEnabled = true;

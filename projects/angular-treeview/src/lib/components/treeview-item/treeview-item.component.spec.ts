@@ -1,7 +1,8 @@
 import type { Mock } from "vitest";
 import { Component, DebugElement, Injectable, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed, ComponentFixture, inject } from '@angular/core/testing';
-import { BrowserModule, By } from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { slice } from 'lodash';
 import { createGenericTestComponent } from '../../../testing';
@@ -27,14 +28,16 @@ const testTemplate = fakeItemTemplate
     selector: 'ngx-test',
     template: '',
     changeDetection: ChangeDetectionStrategy.Eager,
-    standalone: false
+    imports: [FormsModule,
+        CommonModule]
 })
 class TestComponent {
     item = fakeData.item;
     checkedChange = (checked: boolean) => fakeData.checkedChange(checked);
 }
 
-const createTestComponent = (html: string) => createGenericTestComponent(html, TestComponent) as ComponentFixture<TestComponent>;
+const createTestComponent = (html: string) =>
+    createGenericTestComponent(html, TestComponent, [TreeviewItemComponent]) as ComponentFixture<TestComponent>;
 
 describe('TreeviewItemComponent', () => {
     beforeEach(() => {
@@ -45,16 +48,14 @@ describe('TreeviewItemComponent', () => {
     });
     beforeEach(() => {
         TestBed.configureTestingModule({
-            imports: [
-                FormsModule,
-                BrowserModule
-            ],
-            declarations: [
-                TestComponent,
-                TreeviewItemComponent
-            ],
-            providers: [TreeviewConfig]
-        });
+    imports: [
+        FormsModule,
+        CommonModule,
+        TestComponent,
+        TreeviewItemComponent
+    ],
+    providers: [TreeviewConfig]
+});
     });
 
     it('should initialize with default config', () => {
