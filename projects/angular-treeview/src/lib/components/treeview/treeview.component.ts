@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { isNil, includes } from 'lodash';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem, TreeviewSelection } from '../../models/treeview-item';
@@ -57,8 +57,8 @@ export class TreeviewComponent implements OnChanges, OnInit {
   private defaultConfig = inject(TreeviewConfig);
   private eventParser = inject(TreeviewEventParser);
 
-  @Input() headerTemplate: TemplateRef<TreeviewHeaderTemplateContext>;
-  @Input() itemTemplate: TemplateRef<TreeviewItemTemplateContext>;
+  readonly headerTemplate = input<TemplateRef<TreeviewHeaderTemplateContext>>(undefined);
+  readonly itemTemplate = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
   @Input() items: TreeviewItem[];
   @Input() config: TreeviewConfig;
   @Output() selectedChange = new EventEmitter<any[]>();

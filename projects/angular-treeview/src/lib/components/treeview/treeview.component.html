@@ -94,7 +94,7 @@
   }
 </ng-template>
 <div class="treeview-header">
-  <ng-template [ngTemplateOutlet]="headerTemplate || defaultHeaderTemplate"
+  <ng-template [ngTemplateOutlet]="headerTemplate() || defaultHeaderTemplate"
     [ngTemplateOutletContext]="headerTemplateContext">
   </ng-template>
 </div>
@@ -104,7 +104,7 @@
       <div class="treeview-container" [style.max-height.px]="maxHeight">
         @for (item of filterItems; track item) {
           <ngx-treeview-item [config]="config" [item]="item"
-            [template]="itemTemplate || defaultItemTemplate" (checkedChange)="onItemCheckedChange(item, $event)">
+            [template]="itemTemplate() || defaultItemTemplate" (checkedChange)="onItemCheckedChange(item, $event)">
           </ngx-treeview-item>
         }
       </div>

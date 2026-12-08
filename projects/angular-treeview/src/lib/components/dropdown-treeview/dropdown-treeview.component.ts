@@ -1,4 +1,4 @@
-﻿import { Component, EventEmitter, Input, Output, ViewChild, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output, ViewChild, TemplateRef, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -21,10 +21,10 @@ export class DropdownTreeviewComponent {
   i18n = inject(TreeviewI18n);
   private defaultConfig = inject(TreeviewConfig);
 
-  @Input() buttonClass = 'btn-outline-secondary';
-  @Input() headerTemplate: TemplateRef<TreeviewHeaderTemplateContext>;
-  @Input() itemTemplate: TemplateRef<TreeviewItemTemplateContext>;
-  @Input() items: TreeviewItem[];
+  readonly buttonClass = input('btn-outline-secondary');
+  readonly headerTemplate = input<TemplateRef<TreeviewHeaderTemplateContext>>(undefined);
+  readonly itemTemplate = input<TemplateRef<TreeviewItemTemplateContext>>(undefined);
+  readonly items = input<TreeviewItem[]>(undefined);
   @Input() config: TreeviewConfig;
   @Output() selectedChange = new EventEmitter<any[]>(true);
   @Output() filterChange = new EventEmitter<string>();

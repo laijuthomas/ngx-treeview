@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewChild, OnChanges, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ViewChild, OnChanges, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { isNil } from 'lodash';
 import { TreeviewI18n, TreeviewItem, TreeviewConfig, DropdownTreeviewComponent, TreeviewHelper } from 'angular-treeview';
 import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
@@ -21,7 +21,7 @@ export class DropdownTreeviewSelectComponent implements OnChanges {
   i18n = inject(TreeviewI18n);
 
   @Input() config: TreeviewConfig;
-  @Input() items: TreeviewItem[];
+  readonly items = input<TreeviewItem[]>(undefined);
   @Input() value: any;
   @Output() valueChange = new EventEmitter<any>();
   @ViewChild(DropdownTreeviewComponent, { static: false }) dropdownTreeviewComponent: DropdownTreeviewComponent;
@@ -51,8 +51,9 @@ export class DropdownTreeviewSelectComponent implements OnChanges {
   }
 
   private updateSelectedItem(): void {
-    if (!isNil(this.items)) {
-      const selectedItem = TreeviewHelper.findItemInList(this.items, this.value);
+    const items = this.items();
+    if (!isNil(items)) {
+      const selectedItem = TreeviewHelper.findItemInList(items, this.value);
       this.selectItem(selectedItem);
     }
   }
