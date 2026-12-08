@@ -1,4 +1,4 @@
-import { Directive, ElementRef } from '@angular/core';
+import { Directive, ElementRef, inject } from '@angular/core';
 import { DropdownDirective } from './dropdown.directive';
 
 @Directive({
@@ -11,10 +11,12 @@ import { DropdownDirective } from './dropdown.directive';
     }
 })
 export class DropdownToggleDirective {
-  constructor(
-    public dropdown: DropdownDirective,
-    elementRef: ElementRef
-  ) {
+  dropdown = inject(DropdownDirective);
+
+  constructor() {
+    const dropdown = this.dropdown;
+    const elementRef = inject(ElementRef);
+
     dropdown.toggleElement = elementRef.nativeElement;
   }
 }

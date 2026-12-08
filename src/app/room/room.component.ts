@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TreeviewConfig, TreeviewItem } from 'angular-treeview';
 import { RoomService } from './room.service';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +14,8 @@ import { DropdownTreeviewComponent } from '../../../projects/angular-treeview/sr
     imports: [FormsModule, DropdownTreeviewComponent]
 })
 export class RoomComponent implements OnInit {
+  private service = inject(RoomService);
+
   rooms: TreeviewItem[];
   values: any[];
   config = TreeviewConfig.create({
@@ -22,10 +24,6 @@ export class RoomComponent implements OnInit {
     hasCollapseExpand: false,
     maxHeight: 500
   });
-
-  constructor(
-    private service: RoomService
-  ) { }
 
   ngOnInit(): void {
     this.service.getRooms().subscribe(rooms => this.rooms = rooms);

@@ -1,4 +1,4 @@
-import { Directive, HostBinding } from '@angular/core';
+import { Directive, HostBinding, inject } from '@angular/core';
 import { DropdownDirective } from './dropdown.directive';
 
 @Directive({
@@ -9,7 +9,5 @@ import { DropdownDirective } from './dropdown.directive';
     }
 })
 export class DropdownMenuDirective {
-  constructor(
-    public dropdown: DropdownDirective
-  ) { }
+  dropdown = inject(DropdownDirective);
 }

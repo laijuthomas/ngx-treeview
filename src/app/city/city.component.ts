@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TreeviewI18n, DropdownTreeviewComponent } from 'angular-treeview';
 import { City, CityService } from './city.service';
 import { CityTreeviewI18n } from './city-treeview-i18n';
@@ -18,14 +18,12 @@ import { TreeviewPipe } from '../../../projects/angular-treeview/src/lib/pipes/t
     imports: [FormsModule, DropdownTreeviewComponent_1, JsonPipe, TreeviewPipe]
 })
 export class CityComponent implements OnInit {
+  private service = inject(CityService);
+
   @ViewChild(DropdownTreeviewComponent, { static: false }) dropdownTreeviewComponent: DropdownTreeviewComponent;
   cities: City[];
   selectedCities: City[];
   unselectedCities: City[];
-
-  constructor(
-    private service: CityService
-  ) { }
 
   ngOnInit(): void {
     this.service.getCities().subscribe(cities => {

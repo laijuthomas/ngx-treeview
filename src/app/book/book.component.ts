@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TreeviewItem, TreeviewConfig } from 'angular-treeview';
 import { BookService } from './book.service';
 import { FormsModule } from '@angular/forms';
@@ -16,6 +16,8 @@ import { DisabledOnSelectorDirective } from '../disabled-on-selector.directive';
     imports: [FormsModule, TreeviewComponent, DropdownTreeviewComponent, DisabledOnSelectorDirective]
 })
 export class BookComponent implements OnInit {
+  private service = inject(BookService);
+
   dropdownEnabled = true;
   items: TreeviewItem[];
   values: number[];
@@ -38,10 +40,6 @@ export class BookComponent implements OnInit {
     'btn-outline-dark'
   ];
   buttonClass = this.buttonClasses[0];
-
-  constructor(
-    private service: BookService
-  ) { }
 
   ngOnInit(): void {
     this.items = this.service.getBooks();

@@ -1,4 +1,4 @@
-import { Component, Injectable, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Injectable, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
 import { isNil, remove, reverse } from 'lodash';
 import {
   TreeviewItem, TreeviewConfig, TreeviewHelper, TreeviewComponent,
@@ -29,13 +29,11 @@ export class ProductTreeviewConfig extends TreeviewConfig {
     imports: [FormsModule, TreeviewComponent_1]
 })
 export class ProductComponent implements OnInit {
+  private service = inject(ProductService);
+
   @ViewChild(TreeviewComponent, { static: false }) treeviewComponent: TreeviewComponent;
   items: TreeviewItem[];
   rows: string[];
-
-  constructor(
-    private service: ProductService
-  ) { }
 
   ngOnInit(): void {
     this.items = this.service.getProducts();

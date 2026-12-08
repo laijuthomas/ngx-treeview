@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, Input, Output, EventEmitter, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { isNil, includes } from 'lodash';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem, TreeviewSelection } from '../../models/treeview-item';
@@ -53,6 +53,10 @@ class FilterTreeviewItem extends TreeviewItem {
     imports: [FormsModule, NgTemplateOutlet, TreeviewItemComponent]
 })
 export class TreeviewComponent implements OnChanges, OnInit {
+  i18n = inject(TreeviewI18n);
+  private defaultConfig = inject(TreeviewConfig);
+  private eventParser = inject(TreeviewEventParser);
+
   @Input() headerTemplate: TemplateRef<TreeviewHeaderTemplateContext>;
   @Input() itemTemplate: TemplateRef<TreeviewItemTemplateContext>;
   @Input() items: TreeviewItem[];
@@ -65,11 +69,7 @@ export class TreeviewComponent implements OnChanges, OnInit {
   filterItems: TreeviewItem[];
   selection: TreeviewSelection;
 
-  constructor(
-    public i18n: TreeviewI18n,
-    private defaultConfig: TreeviewConfig,
-    private eventParser: TreeviewEventParser
-  ) {
+  constructor() {
     this.config = this.defaultConfig;
     this.allItem = new TreeviewItem({ text: 'All', value: undefined });
   }

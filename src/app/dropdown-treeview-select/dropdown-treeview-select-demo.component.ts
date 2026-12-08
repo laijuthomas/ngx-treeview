@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TreeviewItem, TreeviewConfig } from 'angular-treeview';
 import { BookService } from '../book/book.service';
 import { DropdownTreeviewSelectComponent } from './dropdown-treeview-select.component';
@@ -13,16 +13,14 @@ import { DropdownTreeviewSelectComponent } from './dropdown-treeview-select.comp
     imports: [DropdownTreeviewSelectComponent]
 })
 export class DropdownTreeviewSelectDemoComponent implements OnInit {
+  private bookService = inject(BookService);
+
   value = 11;
   items: TreeviewItem[];
   config = TreeviewConfig.create({
     hasFilter: true,
     hasCollapseExpand: true
   });
-
-  constructor(
-    private bookService: BookService
-  ) { }
 
   ngOnInit(): void {
     this.items = this.bookService.getBooks();

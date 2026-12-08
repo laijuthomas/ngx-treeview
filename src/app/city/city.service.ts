@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 
@@ -10,6 +10,8 @@ export interface City {
 
 @Injectable()
 export class CityService {
+  private httpClient = inject(HttpClient);
+
 
   cities = [{
     "name": "Ho Chi Minh",
@@ -21,9 +23,6 @@ export class CityService {
     "name": "Da Nang",
     "postCode": 550000
   }];
-  constructor(
-    private httpClient: HttpClient
-  ) { }
 
   getCities(): Observable<City[]> {
     if (location.hostname === 'localhost') {

@@ -1,4 +1,4 @@
-﻿import { Component, EventEmitter, Input, Output, ViewChild, TemplateRef, ChangeDetectionStrategy } from '@angular/core';
+﻿import { Component, EventEmitter, Input, Output, ViewChild, TemplateRef, ChangeDetectionStrategy, inject } from '@angular/core';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
@@ -18,6 +18,9 @@ import { DropdownMenuDirective } from '../../directives/dropdown-menu.directive'
     imports: [DropdownDirective, DropdownToggleDirective, NgClass, DropdownMenuDirective, TreeviewComponent]
 })
 export class DropdownTreeviewComponent {
+  i18n = inject(TreeviewI18n);
+  private defaultConfig = inject(TreeviewConfig);
+
   @Input() buttonClass = 'btn-outline-secondary';
   @Input() headerTemplate: TemplateRef<TreeviewHeaderTemplateContext>;
   @Input() itemTemplate: TemplateRef<TreeviewItemTemplateContext>;
@@ -28,10 +31,7 @@ export class DropdownTreeviewComponent {
   @ViewChild(TreeviewComponent, { static: false }) treeviewComponent: TreeviewComponent;
   buttonLabel: string;
 
-  constructor(
-    public i18n: TreeviewI18n,
-    private defaultConfig: TreeviewConfig
-  ) {
+  constructor() {
     this.config = this.defaultConfig;
   }
 

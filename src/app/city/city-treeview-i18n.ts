@@ -1,16 +1,9 @@
 import { Injectable } from '@angular/core';
 import { TreeviewSelection } from 'angular-treeview';
-import { I18n } from '../i18n';
 import { DefaultTreeviewI18n } from '../default-treeview-i18n';
 
 @Injectable()
 export class CityTreeviewI18n extends DefaultTreeviewI18n {
-  constructor(
-    protected override i18n: I18n
-  ) {
-    super(i18n);
-  }
-
   override getText(selection: TreeviewSelection): string {
     if (selection.uncheckedItems.length === 0) {
       return this.i18n.language === 'en' ? 'All cities' : 'Tất cả thành phố';
