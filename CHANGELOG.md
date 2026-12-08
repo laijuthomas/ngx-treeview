@@ -171,3 +171,4 @@ export class TreeviewConfig {
 - Migrate demo app to the `application` builder (esbuild/Vite). Build output for the demo app now lives under `dist/angular-ngx-treeviewview/browser`.
 - Upgrade to Angular 19.
 - Upgrade to Angular 20.
+- Upgrade to Angular 21. All templates migrated from `*ngIf`/`*ngFor`/`*ngSwitch` to the native `@if`/`@for`/`@switch` control-flow syntax (automatic, required migration at this version).
