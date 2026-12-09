@@ -1,5 +1,5 @@
 ﻿import { Pipe, PipeTransform } from '@angular/core';
-import { isNil } from 'lodash';
+import { isNil } from '../helpers/lang-utils';
 import { TreeviewItem } from '../models/treeview-item';
 
 @Pipe({ name: 'ngxTreeview' })

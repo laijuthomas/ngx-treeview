@@ -4,7 +4,6 @@ import { TestBed, ComponentFixture, inject } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { slice } from 'lodash';
 import { createGenericTestComponent } from '../../../testing';
 import { TreeviewConfig } from '../../models/treeview-config';
 import { TreeviewItemComponent } from '../treeview-item/treeview-item.component';
@@ -108,7 +107,7 @@ describe('TreeviewItemComponent', () => {
             collapsedElement = fixture.debugElement.query(By.css('.fa'));
             const checkboxElements = fixture.debugElement.queryAll(By.css('.form-check-input'));
             parentCheckbox = checkboxElements[0];
-            childrenCheckboxes = slice(checkboxElements, 1);
+            childrenCheckboxes = checkboxElements.slice(1);
             await vi.runOnlyPendingTimersAsync();
         });
 

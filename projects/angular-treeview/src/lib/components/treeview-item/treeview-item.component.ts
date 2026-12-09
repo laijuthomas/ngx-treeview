@@ -1,5 +1,5 @@
 import { Component, TemplateRef, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
-import { isNil } from 'lodash';
+import { isNil } from '../../helpers/lang-utils';
 import { TreeviewItem } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';
 import { TreeviewItemTemplateContext } from '../../models/treeview-item-template-context';

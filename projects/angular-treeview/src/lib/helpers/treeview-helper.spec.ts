@@ -1,4 +1,3 @@
-import { cloneDeep } from 'lodash';
 import { TreeviewItem } from '../models/treeview-item';
 import { TreeviewHelper } from './treeview-helper';
 
@@ -6,27 +5,30 @@ const rootNoChildren = new TreeviewItem({
   text: '1',
   value: 1
 });
-const rootHasChildren = new TreeviewItem({
-  text: '1',
-  value: 1,
-  checked: false,
-  children: [
-    {
-      text: '2',
-      value: 2,
-      checked: true
-    },
-    {
-      text: '3',
-      value: 3,
-      checked: false,
-      children: [{
-        text: '4',
-        value: 4,
-        checked: false
+function createRootHasChildren(): TreeviewItem {
+  return new TreeviewItem({
+    text: '1',
+    value: 1,
+    checked: false,
+    children: [
+      {
+        text: '2',
+        value: 2,
+        checked: true
+      },
+      {
+        text: '3',
+        value: 3,
+        checked: false,
+        children: [{
+          text: '4',
+          value: 4,
+          checked: false
+        }]
       }]
-    }]
-});
+  });
+}
+const rootHasChildren = createRootHasChildren();
 const fakeItem = new TreeviewItem({
   text: '1',
   value: 1
@@ -98,7 +100,7 @@ describe('removeParent', () => {
   });
 
   it('should remove item & has correct checked', () => {
-    const root = cloneDeep(rootHasChildren);
+    const root = createRootHasChildren();
     const parent = root;
     let item = root.children[1];
     expect(parent.children.length).toBe(2);

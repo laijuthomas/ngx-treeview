@@ -1,5 +1,4 @@
 import { Component, Injectable, OnInit, ViewChild, ChangeDetectionStrategy, inject } from '@angular/core';
-import { isNil, remove, reverse } from 'lodash';
 import {
   TreeviewItem, TreeviewConfig, TreeviewHelper, TreeviewComponent,
   TreeviewEventParser, OrderDownlineTreeviewEventParser, DownlineTreeviewItem
@@ -46,11 +45,11 @@ export class ProductComponent implements OnInit {
       const value = item.value;
       const texts = [item.text];
       let parent = downlineItem.parent;
-      while (!isNil(parent)) {
+      while (parent !== null && parent !== undefined) {
         texts.push(parent.item.text);
         parent = parent.parent;
       }
-      const reverseTexts = reverse(texts);
+      const reverseTexts = texts.reverse();
       const row = `${reverseTexts.join(' -> ')} : ${value}`;
       this.rows.push(row);
     });
@@ -59,7 +58,8 @@ export class ProductComponent implements OnInit {
   removeItem(item: TreeviewItem): void {
     for (const tmpItem of this.items) {
       if (tmpItem === item) {
-        remove(this.items, item);
+        const index = this.items.indexOf(item);
+        this.items.splice(index, 1);
       } else {
         if (TreeviewHelper.removeItem(tmpItem, item)) {
           break;

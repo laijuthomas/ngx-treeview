@@ -1,5 +1,5 @@
 import { Component, SimpleChanges, OnChanges, TemplateRef, OnInit, ChangeDetectionStrategy, inject, input, output } from '@angular/core';
-import { isNil, includes } from 'lodash';
+import { isNil, includes } from '../../helpers/lang-utils';
 import { TreeviewI18n } from '../../models/treeview-i18n';
 import { TreeviewItem, TreeviewSelection } from '../../models/treeview-item';
 import { TreeviewConfig } from '../../models/treeview-config';

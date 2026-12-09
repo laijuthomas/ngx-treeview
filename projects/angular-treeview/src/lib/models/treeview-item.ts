@@ -1,4 +1,4 @@
-import { isBoolean, isNil, isString } from 'lodash';
+import { isBoolean, isNil, isString } from '../helpers/lang-utils';
 import { TreeviewHelper } from '../helpers/treeview-helper';
 
 export interface TreeviewSelection {

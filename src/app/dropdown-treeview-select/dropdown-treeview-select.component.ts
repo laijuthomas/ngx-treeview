@@ -1,5 +1,4 @@
 import { Component, ViewChild, OnChanges, ChangeDetectionStrategy, inject, input, output, linkedSignal } from '@angular/core';
-import { isNil } from 'lodash';
 import { TreeviewI18n, TreeviewItem, TreeviewConfig, DropdownTreeviewComponent, TreeviewHelper } from 'angular-treeview';
 import { DropdownTreeviewSelectI18n } from './dropdown-treeview-select-i18n';
 import { FormsModule } from '@angular/forms';
@@ -52,7 +51,7 @@ export class DropdownTreeviewSelectComponent implements OnChanges {
 
   private updateSelectedItem(): void {
     const items = this.items();
-    if (!isNil(items)) {
+    if (items !== null && items !== undefined) {
       const selectedItem = TreeviewHelper.findItemInList(items, this.internalValue());
       this.selectItem(selectedItem);
     }

@@ -17,9 +17,6 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "allowedCommonJsDependencies": [
-              "lodash"
-            ],
             "outputPath": {
               "base": "dist/angular-ngx-treeviewview"
             },

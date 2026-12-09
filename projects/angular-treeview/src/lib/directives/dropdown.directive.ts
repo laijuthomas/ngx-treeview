@@ -1,5 +1,5 @@
 import { Directive, Input, output } from '@angular/core';
-import { isNil } from 'lodash';
+import { isNil } from '../helpers/lang-utils';
 
 @Directive({
     selector: '[ngxDropdown]',
