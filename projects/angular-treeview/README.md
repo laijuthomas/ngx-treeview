@@ -67,6 +67,108 @@ If your app still uses NgModules, add `provideTreeview()` to your root `AppModul
 array instead, and import `TreeviewComponent`/`DropdownTreeviewComponent` into any standalone
 component or NgModule's `imports` array the same way.
 
+### Scoping providers to a single component
+
+`provideTreeview()` registers app-wide defaults for `TreeviewConfig`, `TreeviewI18n`, and
+`TreeviewEventParser`. If you only need a custom `TreeviewI18n` or `TreeviewEventParser` for one
+feature rather than the whole app, provide them directly in that component's `providers` instead
+of calling `provideTreeview()`:
+
+```ts
+import { Component } from '@angular/core';
+import {
+  TreeviewComponent,
+  TreeviewConfig,
+  TreeviewI18n,
+  DefaultTreeviewI18n,
+  TreeviewEventParser
+} from '@laijuthomas/ngx-treeview';
+import { CustomTreeviewEventParser } from './custom-treeview-event-parser';
+
+@Component({
+  selector: 'app-example',
+  templateUrl: './example.component.html',
+  imports: [TreeviewComponent],
+  providers: [
+    TreeviewConfig,
+    { provide: TreeviewI18n, useClass: DefaultTreeviewI18n },
+    { provide: TreeviewEventParser, useClass: CustomTreeviewEventParser }
+  ]
+})
+export class ExampleComponent { }
+```
+
+These providers only apply to this component and its children, so you don't need `provideTreeview()`
+at the root for this subtree. This is also the supported way to swap in a custom `TreeviewEventParser`
+or `TreeviewI18n` implementation per-feature, rather than app-wide.
+
+## Migrating from v1.x
+
+v2.0.0 requires Angular 22+ and replaces `TreeviewModule.forRoot()` with standalone components plus
+`provideTreeview()`. To migrate:
+
+1. **Upgrade Angular to 22+** first (see Angular's own `ng update` guidance for stepping through major
+   versions one at a time).
+
+2. **Remove `TreeviewModule`** from every `NgModule`'s `imports` array (or from a standalone
+   component's `imports` array, if you'd added it there):
+
+   ```diff
+   - imports: [TreeviewModule.forRoot(), ...]
+   + imports: [...]
+   ```
+
+3. **Add `provideTreeview()`** once, wherever your app's root providers are configured:
+
+   - Standalone bootstrap — in `bootstrapApplication`'s `providers`:
+
+     ```ts
+     bootstrapApplication(AppComponent, {
+       providers: [provideTreeview(), ...]
+     });
+     ```
+
+   - Still on `AppModule` — in its `providers` array:
+
+     ```ts
+     @NgModule({
+       providers: [provideTreeview(), ...]
+     })
+     export class AppModule { }
+     ```
+
+   If you had previously passed a custom `TreeviewConfig`, `TreeviewI18n`, or `TreeviewEventParser`
+   via `TreeviewModule.forRoot()`, move those to component-level `providers` instead — see
+   [Scoping providers to a single component](#scoping-providers-to-a-single-component) above.
+   `provideTreeview()` itself takes no arguments.
+
+4. **Import the components directly** wherever you use `<ngx-treeview>` or `<ngx-dropdown-treeview>`,
+   instead of relying on a module-wide import:
+
+   ```diff
+   @Component({
+     selector: 'app-example',
+     templateUrl: './example.component.html',
+   + imports: [TreeviewComponent, DropdownTreeviewComponent]
+   })
+   export class ExampleComponent { }
+   ```
+
+5. **Update any custom `TreeviewEventParser` implementation** that reads `TreeviewComponent` inputs.
+   `items`, `config`, `headerTemplate`, and `itemTemplate` are now signal-based inputs, so they must be
+   called as functions instead of accessed as properties:
+
+   ```diff
+   - const items = component.items;
+   + const items = component.items();
+   ```
+
+   This will fail to compile (not just misbehave at runtime) if left as a plain property access.
+   `TreeviewI18n` implementations are unaffected — its abstract methods' signatures haven't changed.
+
+The component template APIs (`[config]`, `[items]`, `(selectedChange)`, etc.) are unchanged — this is
+a bootstrapping/DI change, not a template rewrite.
+
 ## Usage
 
 #### Treeview:
